@@ -8,7 +8,6 @@ Email: medhanshp7@gmail.com
 
 ## Freelance entry
 Title: Freelance – Full Stack Developer (Self Employed, Remote, Dec 2025 – Present)
-Client: Zidio Development, June 2026 – Aug 2026
 Project: IntellMeet, a real-time meeting collaboration platform
 GitHub: https://github.com/Medhanshug99/intellmeet-v1
 Live Demo: https://intellmeet-v2-nu.vercel.app

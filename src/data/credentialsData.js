@@ -29,6 +29,17 @@ export const credentialsData = [
     }
   },
   {
+    id: 'flipkart-grid-8',
+    title: "Flipkart GRiD 8.0",
+    organization: "Flipkart",
+    subtitle: "Flipkart • National Semi-Finalist",
+    icon: FaAward,
+    pills: ["National Semi-Finalist", "Sept 2026"],
+    links: [
+      { text: "View certificate", url: "https://drive.google.com/file/d/1TxRQPO2xImExtfY1dAepFoz-L9QwrlCn/view" }
+    ]
+  },
+  {
     id: 'udemy-web-dev',
     title: "Complete Web Development Course",
     organization: "Udemy",
