@@ -72,7 +72,7 @@ const ProjectDetails = ({ project = {} }) => {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2 flex justify-center items-center gap-2 text-sm font-base text-neutral-700 dark:text-neutral-300 rounded-md hover:bg-gray-200 dark:hover:bg-neutral-950 shadow-xs shadow-black dark:shadow-white transition-all duration-300 active:shadow-none active:scale-95"
+              className="px-3 py-1.5 flex justify-center items-center gap-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-md transition-colors"
             >
               <BiGlobe size={18} />
               Visit
@@ -83,7 +83,7 @@ const ProjectDetails = ({ project = {} }) => {
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2 py-1 flex justify-center items-center gap-2 text-sm font-base text-neutral-700 dark:text-neutral-300 rounded-md hover:bg-gray-200 dark:hover:bg-neutral-950 shadow-xs shadow-black dark:shadow-white transition-all duration-300 active:shadow-none active:scale-95"
+              className="px-3 py-1.5 flex justify-center items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 border border-slate-300 dark:border-neutral-700 rounded-md hover:bg-gray-200 dark:hover:bg-neutral-800 transition-colors"
             >
               <FiGithub size={18} />
               Source Code

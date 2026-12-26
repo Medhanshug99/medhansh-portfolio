@@ -42,14 +42,14 @@ const ResumeDialog = ({ children }) => {
                 href="/resume/Medhansh_Poojari_SDE_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md transition-colors"
               >
                 <FiExternalLink size={16} /> View
               </a>
               <a
                 href="/resume/Medhansh_Poojari_SDE_Resume.pdf"
                 download
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-md transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-md transition-colors"
               >
                 <FiDownload size={16} /> Download
               </a>
@@ -76,14 +76,14 @@ const ResumeDialog = ({ children }) => {
                 href="/resume/Medhansh_Poojari_ML_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md transition-colors"
               >
                 <FiExternalLink size={16} /> View
               </a>
               <a
                 href="/resume/Medhansh_Poojari_ML_Resume.pdf"
                 download
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-md transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-md transition-colors"
               >
                 <FiDownload size={16} /> Download
               </a>

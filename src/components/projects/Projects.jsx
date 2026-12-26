@@ -23,6 +23,11 @@ const Projects = () => {
 
   // Filter out hidden projects first, then apply category filter
   const visibleProjects = projectsData.filter((p) => !p.hidden);
+  const featuredProject =
+    visibleProjects.find((p) => p.title === "IntellMeet") || visibleProjects[0];
+  const gridProjects = visibleProjects
+    .filter((p) => p !== featuredProject)
+    .slice(0, 3);
 
   const filteredProjects = visibleProjects.filter((project) => {
     if (selectedCategory === "all") return true;
@@ -37,37 +42,36 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="px-4 md:px-8 py-20 scroll-mt-24">
-      <motion.div
-        className="text-start mx-auto mb-10"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+    <section id="projects" className="px-4 md:px-8 py-14 scroll-mt-24 border-t border-slate-200 dark:border-neutral-900">
+      <div className="text-start mx-auto mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
           My Projects
         </h2>
-        <p className="text-lg text-gray-800 dark:text-gray-300 font-semibold max-w-2xl">
+        <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 font-medium max-w-2xl">
           Here are some of the projects I'm proud of. Each one was a unique
           challenge and a great learning experience.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="grid md:grid-cols-2 gap-10">
-        {visibleProjects.slice(0, 4).map((project, index) => (
-          <div key={index}>
-            <ProjectCard project={project} index={index} />
+      <div className="grid md:grid-cols-2 gap-8">
+        {featuredProject && (
+          <div className="md:col-span-2">
+            <ProjectCard project={featuredProject} index={0} featured />
+          </div>
+        )}
+        {gridProjects.map((project, index) => (
+          <div key={project.title || index}>
+            <ProjectCard project={project} index={index + 1} />
           </div>
         ))}
       </div>
 
       {/* Dialog modal*/}
-      <div className="mt-12 w-full flex justify-center">
+      <div className="mt-10 w-full flex justify-center">
         <Dialog>
           {/* More Projects btn */}
           <DialogTrigger asChild>
-            <button className="px-4 py-1.5 text-neutral-900 dark:text-neutral-100 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 shadow-xs shadow-black dark:shadow-white border transition-all duration-300 active:scale-95">
+            <button className="px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400 rounded-lg border border-slate-300 dark:border-neutral-700 hover:bg-slate-100 dark:hover:bg-neutral-900 transition-colors duration-200 cursor-pointer">
               See more projects
             </button>
           </DialogTrigger>
@@ -86,10 +90,10 @@ const Projects = () => {
                     <button
                       key={category.id}
                       onClick={() => setSelectedCategory(category.id)}
-                      className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                      className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                         selectedCategory === category.id
-                          ? "bg-neutral-600 dark:bg-neutral-100 text-white dark:text-gray-900"
-                          : " text-gray-900 dark:text-white hover:bg-neutral-600 dark:hover:bg-neutral-100 hover:text-white dark:hover:text-black border !border-black dark:!border-white"
+                          ? "bg-blue-600 dark:bg-blue-500 text-white"
+                          : "text-gray-900 dark:text-white hover:bg-slate-200 dark:hover:bg-neutral-700 border border-slate-300 dark:border-neutral-600"
                       }`}
                     >
                       {category.label}

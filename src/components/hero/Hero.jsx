@@ -1,7 +1,4 @@
-import { motion } from "framer-motion";
-import { TypingText } from "../../ui/lightswind/typing-text";
-import { BsSend } from "react-icons/bs";
-import { FiFileText } from "react-icons/fi";
+import { FiFileText, FiArrowDown } from "react-icons/fi";
 import { HeroButton } from "./HeroBtn";
 import { SocialLinks } from "../../data/socialLinks";
 import { GrLocation } from "react-icons/gr";
@@ -9,127 +6,109 @@ import { Tooltip } from "react-tooltip";
 import ResumeDialog from "./ResumeDialog";
 
 const Hero = () => {
-  // FRAMER MOTION VARIANTS
-  const socialIconVariants = {
-    hover: {
-      scale: 1.2,
-      rotate: 5,
-      transition: { type: "spring", stiffness: 300 },
-    },
-    tap: { scale: 1 },
-  };
-  const Skill = ({ children }) => (
-    <span className="text-sm px-1.5 font-semibold border-[1px] border-neutral-500/70 border-dashed rounded-md bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white">
-      {children}
-    </span>
-  );
-
   return (
-    <div
+    <section
       id="home"
-      className="pt-24 md:pt-28 mb-16 flex flex-col justify-start md:justify-center md:gap-5 text-gray-800 dark:text-gray-200"
+      className="pt-24 md:pt-28 pb-10 px-4 md:px-8 text-gray-800 dark:text-gray-200"
     >
-      {/* Profile Image && Status*/}
-      <motion.div
-        initial={{ opacity: 0, x: -40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="relative -mt-12 md:-mt-16 md:ml-6 mb-5 md:mb-0 w-fit p-1 rounded-full z-20"
-      >
-        {/* Light Mode Hero */}
-        <img
-          className="dark:hidden w-28 md:w-32 rounded-full transition-all duration-300 ease-in-out bg-sky-200 hover:scale-105 cursor-pointer"
-          src="/hero-light.webp"
-        />
-        {/* Dark Mode Hero */}
-        <img
-          className="hidden dark:inline-block w-28 md:w-32 rounded-full transition-all duration-300 ease-in-out bg-purple-900/40 hover:scale-105 cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.4)]"
-          src="/hero-dark.webp"
-        />
-        <span
-          data-tooltip-id="status"
-          data-tooltip-content="Open to SDE and ML internships"
-          className="absolute right-2 top-21 md:right-2.5 md:top-24 h-3 w-3 rounded-full border border-neutral-700 bg-emerald-400 glow-green animate-pulse"
-        ></span>
-        <Tooltip
-          id="status"
-          place="right"
-          className="!px-2.5 !py-1 !text-sm !rounded-lg !dark:bg-white !dark:text-black !max-w-48 z-50"
-        />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-start md:text-start px-4 md:px-8"
-      >
-        {/* TITLE and DESCRIPTION */}
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-700 dark:text-white">
-          Hey, I'm Medhansh -{" "}
-          <TypingText
-            duration={2}
-            align="center"
-            className="text-neutral-500 dark:text-neutral-400"
-          >
-            A Full Stack developer.
-          </TypingText>
-        </h1>
-        <p className="mt-3 font-medium text-[17px] text-gray-700 dark:text-gray-400 ">
-          I build AI-integrated web applications that solve real problems, not just demo well. That's meant designing a document parsing engine with LayoutLMv3 and BullMQ to cut manual review time, and engineering a custom Alpha-Beta pruning chess AI from scratch because I wanted to understand search algorithms at a deeper level than a tutorial could teach me.
-        </p>
-        <p className="mt-3 font-medium text-[17px] text-gray-700 dark:text-gray-400 ">
-          I care about system architecture, performance under load, and shipping things that hold up outside a sandbox. Graduating in 2028 and currently seeking internship roles in Full Stack, SWE and ML.
-        </p>
+      <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8">
+        {/* Left column: Intro text, highlights, location, socials, buttons */}
+        <div className="flex-1 text-start">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+            Hey, I'm Medhansh. I build backends and full-stack apps.
+          </h1>
+          <p className="mt-4 text-base md:text-[17px] text-gray-700 dark:text-gray-300 leading-relaxed">
+            From document parsing pipelines to real-time meeting tools, I like
+            building things that hold up outside a demo. CSE student at IIIT
+            Ranchi, graduating 2028, looking for Full Stack, SWE and ML
+            internships.
+          </p>
 
-        {/* Location and Socials */}
-        <div className="mt-4 flex justify-between items-center text-sm md:text-base">
-          <span className="flex text-gray-800 dark:text-gray-400">
-            <GrLocation className="w-5 h-5" />
-            &nbsp;Ranchi, India.
-          </span>
+          {/* Three highlights */}
+          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+            <li>
+              <a
+                href="https://github.com/typescript-eslint/typescript-eslint/pull/12930"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                Merged PR in typescript-eslint
+              </a>
+            </li>
+            <li className="text-gray-400 dark:text-gray-600" aria-hidden="true">•</li>
+            <li>Flipkart GRiD 8.0 National Semi-Finalist</li>
+            <li className="text-gray-400 dark:text-gray-600" aria-hidden="true">•</li>
+            <li>800+ DSA problems solved</li>
+          </ul>
 
-          {/* Social Links Section */}
-          <div className="flex gap-2 md:gap-3 md:mr-12 text-gray-700 dark:text-gray-400">
-            {SocialLinks.map((social) => {
-              return (
-                <motion.a
+          {/* Location and Socials */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm md:text-base">
+            <span className="flex items-center text-gray-700 dark:text-gray-400">
+              <GrLocation className="w-4 h-4 mr-1.5" />
+              Ranchi, India.
+            </span>
+
+            <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+              {SocialLinks.map((social) => (
+                <a
                   key={social.label}
-                  variants={socialIconVariants}
-                  whileHover="hover"
-                  whileTap="tap"
-                  className={`flex items-center font-medium text-gray-700 dark:text-white text-xl md:text-2xl transition-colors duration-300 ${social.hoverColor}`}
+                  className={`flex items-center text-xl transition-colors duration-200 ${social.hoverColor}`}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-tooltip-id="social-tooltip"
                   data-tooltip-content={social.label}
+                  aria-label={social.label}
                 >
                   {social.icon}
-                </motion.a>
-              );
-            })}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* View projects and Resume buttons */}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <HeroButton
+              link="#projects"
+              variant="primary"
+              icon={<FiArrowDown />}
+              title="View projects"
+            />
+            <ResumeDialog>
+              <HeroButton
+                icon={<FiFileText />}
+                title="Resume"
+              />
+            </ResumeDialog>
           </div>
         </div>
 
-        {/* RESUME and GET-IN-TOUCH BUTTONS */}
-        <div className="mt-4 md:ml-0 flex gap-4">
-          <ResumeDialog>
-            <HeroButton
-              icon={<FiFileText />}
-              title={"Resume"}
-            />
-          </ResumeDialog>
-          <HeroButton
-            link={"/#contact"}
-            target={""}
-            icon={<BsSend />}
-            title={"Get in touch"}
+        {/* Right column: Avatar */}
+        <div className="relative w-fit shrink-0 self-start md:self-center">
+          <img
+            className="dark:hidden w-32 h-32 md:w-44 md:h-44 rounded-full object-cover bg-sky-100 border border-slate-200"
+            src="/hero-light.webp"
+            alt="Medhansh Poojari"
+          />
+          <img
+            className="hidden dark:block w-32 h-32 md:w-44 md:h-44 rounded-full object-cover bg-neutral-900 border border-neutral-800"
+            src="/hero-dark.webp"
+            alt="Medhansh Poojari"
+          />
+          <span
+            data-tooltip-id="status"
+            data-tooltip-content="Open to SDE and ML internships"
+            className="absolute right-2 bottom-2 md:right-3 md:bottom-3 h-3.5 w-3.5 rounded-full border-2 border-white dark:border-black bg-emerald-500"
+          />
+          <Tooltip
+            id="status"
+            place="bottom"
+            className="!px-2.5 !py-1 !text-sm !rounded-lg !dark:bg-white !dark:text-black !max-w-48 z-50"
           />
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 };
 
